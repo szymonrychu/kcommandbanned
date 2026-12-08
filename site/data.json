@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "announcement": {
   "date": "Early 2027",
   "note": "(exact date not announced yet; WotC said on Nov 30 that the first 2027 dates come in the next few weeks)",
@@ -9,12 +9,12 @@
   {
    "format": "Modern",
    "percent": 6,
-   "why": "No new B&R since Nov 30, which banned Basking Broodscale and Malevolent Rumble in Modern and left Kozilek's Command legal: 'Another card from the Eldrazi cluster we're keeping a close eye on is Kozilek's Command.' P(act on the Eldrazi package at the early-2027 announcement) ~12%: 'keeping a close eye' is watching language (~25%); -13 because the family stays well under 10% after the ban: MTGGoldfish has Eldrazi Tron at 4.3% (from 4.4%) and no Eldrazi Ramp or Broodscale deck listed, and the Command fell out of Goldfish's top 50 Modern staples (it was #24 at 16% on Dec 6). Spellslinger's 7-day data disagrees on Eldrazi Tron (7.3%, up from 5.6%, #4 behind Boros Aggro 10.3%) but shows no dominance flag and Broodscale Bloodchief below 3%; I weight Goldfish's larger sample more. x P(Command picked) ~50%: it is the Eldrazi card WotC named as being watched; with less play outside Eldrazi it is less of a 'flexible staple', but there is no archetype pressure to act on. Down 1 point."
+   "why": "No new B&R since Nov 30, which banned Basking Broodscale and Malevolent Rumble in Modern and left Kozilek's Command legal: 'Another card from the Eldrazi cluster we're keeping a close eye on is Kozilek's Command.' P(act on the Eldrazi package at the early-2027 announcement) ~12%: 'keeping a close eye' is watching language (~25%); -13 because the family stays under 10%: MTGGoldfish has Eldrazi Tron at 4.4% (from 4.3%), Eldrazi 0.2%, Eldrazi Ramp 0.1%, and the Command is still out of Goldfish's top 50 Modern staples (cutoff 10% of decks). MTGTop8 has Broodscale Bloodchief down to 5% (from 7%). Spellslinger's 7-day data disagrees on Eldrazi Tron (8.5%, #2 behind Boros Aggro 9.2%, but only 23 decks) and shows no dominance flag and a stable diversity index; I weight Goldfish's larger sample more. x P(Command picked) ~50%: it is the Eldrazi card WotC named as watched, alongside Emrakul, but there is no archetype pressure to act on. Unchanged."
   },
   {
    "format": "Legacy",
    "percent": 3,
-   "why": "No Legacy changes on Nov 30; #43 Legacy staple in 11% of decks (Dec 7, from #37 and 12%); WotC called Legacy Eldrazi proactive and fair. No ban pressure."
+   "why": "No Legacy changes on Nov 30; #42 Legacy staple in 11% of decks (Dec 8, from #43); WotC called Legacy Eldrazi proactive and fair. No ban pressure."
   },
   {
    "format": "Vintage / Commander",
@@ -22,35 +22,42 @@
    "why": "No Vintage changes on Nov 30 and not a restriction candidate; in Commander it is in 0.78% of EDHREC decks and not on the Game Changers list."
   }
  ],
- "summary": "The Nov 30, 2026 announcement banned Basking Broodscale and Malevolent Rumble in Modern; Kozilek's Command was not banned or restricted anywhere, but WotC wrote: 'Another card from the Eldrazi cluster we're keeping a close eye on is Kozilek's Command.' A week later the Eldrazi decks are small: MTGGoldfish has Eldrazi Tron at 4.3% behind Boros Energy at 11.8%, and the Command has dropped out of the top 50 Modern staples. The next announcement is 'Early 2027' with no date yet, so the Command sits on a watch list rather than a ban list.",
+ "summary": "The Nov 30, 2026 announcement banned Basking Broodscale and Malevolent Rumble in Modern; Kozilek's Command was not banned or restricted anywhere, but WotC wrote: 'Another card from the Eldrazi cluster we're keeping a close eye on is Kozilek's Command.' Eight days later the Eldrazi decks stay small: MTGGoldfish has Eldrazi Tron at 4.4% behind Boros Energy at 12.1%, and the Command is still outside the top 50 Modern staples. The next announcement is 'Early 2027' with no date yet, so the Command sits on a watch list rather than a ban list.",
  "sources": [
   {
    "title": "Legacy Format Staples",
    "source": "MTGGoldfish",
    "url": "https://www.mtggoldfish.com/format-staples/legacy/full/all",
-   "date": "2026-12-07",
-   "takeaway": "#43 Legacy staple, 11% of decks (4.0 copies): no Legacy ban pressure."
+   "date": "2026-12-08",
+   "takeaway": "#42 Legacy staple, 11% of decks (4.0 copies): no Legacy ban pressure."
   },
   {
    "title": "Modern Metagame (full)",
    "source": "MTGGoldfish",
    "url": "https://www.mtggoldfish.com/metagame/modern/full",
-   "date": "2026-12-07",
-   "takeaway": "Eldrazi Ramp still not listed; Eldrazi Tron 4.3% (62 decks), Eldrazi and Mono-Green Eldrazi 0.1% each; Boros Energy #1 at 11.8%, Affinity 7.8%."
+   "date": "2026-12-08",
+   "takeaway": "Eldrazi Tron 4.4% (63 decks), Eldrazi 0.2%, Eldrazi Ramp and Mono-Green Eldrazi 0.1% each; Boros Energy #1 at 12.1%, Affinity 7.9%."
   },
   {
    "title": "Modern Format Staples (all)",
    "source": "MTGGoldfish",
    "url": "https://www.mtggoldfish.com/format-staples/modern/full/all",
-   "date": "2026-12-07",
-   "takeaway": "Kozilek's Command no longer in the top 50 Modern staples (cutoff ~10% of decks; it was #24 at 16% on Dec 6); Emrakul, Sowing Mycospawn and Eldrazi Temple not listed either."
+   "date": "2026-12-08",
+   "takeaway": "Kozilek's Command still not in the top 50 Modern staples (cutoff 10% of decks, #50 Seasoned Pyromancer); it was #24 at 16% on Dec 6."
   },
   {
    "title": "Modern Metagame (last 2 weeks)",
    "source": "MTGTop8",
    "url": "https://www.mtgtop8.com/format?f=MO",
-   "date": "2026-12-06",
-   "takeaway": "611 decks: Boros Aggro 9%, Rakdos Aggro 8%, Broodscale Bloodchief 7% (from 8%), UrzaTron 7%, Eldrazi Ramp 1%, Eldrazi Aggro 0.5%."
+   "date": "2026-12-08",
+   "takeaway": "622 decks: Boros Aggro, Affinity and UrzaTron 9% each, Broodscale Bloodchief 5% (from 7%, trending down), Eldrazi Ramp 1%, Eldrazi Aggro 0.8%."
+  },
+  {
+   "title": "Modern Banlist Analysis: Cutting Eldrazi Down",
+   "source": "Cardsrealm (Pedro Braga)",
+   "url": "https://mtg.cardsrealm.com/en-us/p/643207",
+   "date": "2026-12-07",
+   "takeaway": "Command 'remains under observation for its flexibility' and was 'another card many expected to see banned'; no prediction of a further Command ban."
   },
   {
    "title": "Modern MTG: December 2026 Metagame After the Broodscale Ban",
@@ -74,13 +81,6 @@
    "takeaway": "+81: weekly MTGO breakdown; Energy holds 13% and 11 decks split 11 trophies, so the field looks diverse right after the ban."
   },
   {
-   "title": "r/ModernMagic: Nov 30 ban reaction thread (comment)",
-   "source": "Reddit (via Arctic Shift)",
-   "url": "https://www.reddit.com/r/ModernMagic/comments/1ya1ggw/_/19tgrll1r2sxt/",
-   "date": "2026-12-01",
-   "takeaway": "+49: 'they wanted to push eldrazi decks to be more colorless while also lowering their power. you wouldn't ban kozilek's command instead of rumble' - support for the Command staying legal."
-  },
-  {
    "title": "r/ModernMagic: \"Rumble died for K Command's sins\"",
    "source": "Reddit (via Arctic Shift)",
    "url": "https://www.reddit.com/r/ModernMagic/comments/1ya2jnk/",
@@ -99,9 +99,9 @@
   "image": "https://cards.scryfall.io/normal/front/9/2/92585587-cfdc-406a-9114-4f6dd8802c37.jpg?1784634156",
   "scryfall_uri": "https://scryfall.com/card/mh3/11/kozileks-command",
   "prices": {
-   "usd": 6.4,
-   "eur": 6.4,
-   "tix": 7.77
+   "usd": 6.66,
+   "eur": 6.25,
+   "tix": 8.21
   },
   "legalities": {
    "historic": "legal",
@@ -119,5 +119,5 @@
   },
   "game_changer": false
  },
- "deployed_at": "2026-12-07T05:03:05+00:00"
+ "deployed_at": "2026-12-08T05:03:36+00:00"
 }
