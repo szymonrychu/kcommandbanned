@@ -6,8 +6,7 @@ Restricted (B&R) announcement. Run this once a day. Spend about 20 minutes and k
 small.
 
 ## Hard rules
-- Work only in /workdir/kcommandbanned/, and only touch Kubernetes namespace `kcommandbanned`.
-  The only git push allowed: commit and push changes to `site/data.json` and
+- Work only in /workdir/kcommandbanned/. The only git push allowed: commit and push changes to `site/data.json` and
   `site/prices.json` to `main` of the repo this directory is cloned from
   (github.com/szymonrychu/kcommandbanned, public). Never commit or push other files, never
   force-push, never commit secrets. No LLM/OpenRouter API calls from the page or the scripts.
@@ -25,12 +24,7 @@ small.
   `tix` = Cardhoarder, as shown on Scryfall). Rows are only appended or upserted by the
   script. Never delete history.
 - `site/index.html`: renders both JSON files. Don't change it unless something is broken.
-- `update.py`: `prices` | `check` | `deploy` | `all`.
-- `k8s/manifests.yaml`: Namespace, Deployment `web` (nginx, pulls via `regcred`), Service,
-  Ingress (letsencrypt-prod, secret `kcommandbanned-tls`). The site content is ConfigMap `site`.
-  The pull secret `regcred` is not in the repo: it must already exist in namespace
-  `kcommandbanned` (it was copied there from namespace `ai`). If it is missing, report it
-  rather than creating it.
+- `update.py`: `prices` | `check` | `all`.
 
 ## Steps
 
@@ -116,17 +110,11 @@ small.
      items beyond 10).
    - Then run `python3 update.py check`.
 
-7. **Deploy and verify.**
-   - Run `python3 update.py deploy`. It applies the manifests, rebuilds ConfigMap `site`,
-     restarts nginx, and polls the live URL until `deployed_at` matches.
-   - Then run `curl -s https://kcommandbanned.szymonrichert.pl/ | head -5` and
-     `curl -s https://kcommandbanned.szymonrichert.pl/prices.json | tail -c 300` to confirm.
-   - Once the live page is verified, `git add site/data.json site/prices.json`, commit with a
+7. **Commit and push.**
+   - `git add site/data.json site/prices.json`, commit with a
      message like `chore(data): daily update YYYY-MM-DD`, and `git push origin main`. If the
      push is rejected, `git pull --rebase` once and retry; if it still fails, note it in the
      report and do not force.
-   - If the deploy fails, check `kubectl -n kcommandbanned get pods,events` and fix it
-     inside the namespace only.
 
 8. **Report.** Send 3-5 lines in total:
    - today's % per format and the change from yesterday
@@ -135,6 +123,6 @@ small.
    - anything that failed
 
 ## Shortcut
-`python3 update.py all` = prices + check + deploy. Use it after you have edited data.json,
+`python3 update.py all` = prices + check. Use it after you have edited data.json,
 or on a day with no new information. On those days, still set `updated` to today.
 After `all`, still commit and push the two data files as in step 7.
