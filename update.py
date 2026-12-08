@@ -4,18 +4,14 @@
   update.py prices   fetch today's Scryfall prices, upsert into site/prices.json,
                      refresh card fields in site/data.json
   update.py check    validate site/data.json and site/prices.json
-  update.py deploy   apply k8s/manifests.yaml, rebuild the site ConfigMap,
-                     restart nginx, verify the live page serves the local data
-  update.py all      prices + check + deploy
+  update.py all      prices + check
 
-Only touches namespace kcommandbanned. Stdlib only.
+Stdlib only.
 """
 
 import datetime as dt
 import json
-import subprocess
 import sys
-import time
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -24,9 +20,6 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
 DATA = SITE / "data.json"
 PRICES = SITE / "prices.json"
-MANIFESTS = ROOT / "k8s" / "manifests.yaml"
-NS = "kcommandbanned"
-URL = "https://kcommandbanned.szymonrichert.pl"
 SCRYFALL_ID = "92585587-cfdc-406a-9114-4f6dd8802c37"
 UA = {"User-Agent": "kcommandbanned/1.0", "Accept": "application/json"}
 
@@ -112,53 +105,9 @@ def check():
     )
 
 
-def kubectl(*args, stdin=None):
-    return subprocess.run(
-        ["kubectl", *args], input=stdin, check=True, capture_output=True, text=True
-    ).stdout
-
-
-def deploy():
-    check()
-    data = json.loads(DATA.read_text())
-    data["deployed_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    DATA.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
-    print(kubectl("apply", "-f", str(MANIFESTS)).strip())
-    cm = kubectl(
-        "-n",
-        NS,
-        "create",
-        "configmap",
-        "site",
-        f"--from-file={SITE}",
-        "--dry-run=client",
-        "-o",
-        "yaml",
-    )
-    print(kubectl("apply", "-f", "-", stdin=cm).strip())
-    kubectl("-n", NS, "rollout", "restart", "deployment/web")
-    kubectl("-n", NS, "rollout", "status", "deployment/web", "--timeout=180s")
-    local = data["deployed_at"]
-    for _ in range(12):
-        try:
-            req = urllib.request.Request(f"{URL}/data.json?t={time.time()}", headers=UA)
-            with urllib.request.urlopen(req, timeout=15) as r:
-                live = json.load(r).get("deployed_at")
-            if live == local:
-                print(f"verify: {URL} serves deployed_at={live}")
-                return
-            print(f"verify: live deployed_at={live}, want {local}, retrying")
-        except Exception as e:  # cert issuance or ingress not ready yet
-            print(f"verify: {e}, retrying")
-        time.sleep(10)
-    sys.exit("verify failed: live page does not serve local data.json")
-
-
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
     if cmd in ("prices", "all"):
         prices()
-    if cmd == "check":
+    if cmd in ("check", "all"):
         check()
-    if cmd in ("deploy", "all"):
-        deploy()
