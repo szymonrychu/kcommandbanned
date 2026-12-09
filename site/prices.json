@@ -759,6 +759,13 @@
    "eur": 6.25,
    "tix": 8.21,
    "source": "scryfall"
+  },
+  {
+   "date": "2026-12-09",
+   "usd": 6.6,
+   "eur": 6.14,
+   "tix": 9.21,
+   "source": "scryfall"
   }
  ]
 }
